@@ -2,6 +2,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from assignmenthub.models import User
+from assignmenthub.models import Course
 
 
 @admin.register(User)
@@ -23,3 +24,16 @@ class CustomUserAdmin(UserAdmin):
     )
 
     list_filter = ('role', 'is_staff', 'is_superuser')
+
+@admin.register(Course)
+class CourseAdmin(admin.ModelAdmin):
+    list_display = (
+        'course_code',
+        'course_name',
+        'lecturer',
+        'is_active',
+        'created_at'
+    )
+
+    search_fields = ('course_code', 'course_name')
+    list_filter = ('is_active',)
