@@ -15,6 +15,12 @@ from assignmenthub.views.enrolment_views import (
     my_courses,
     lecturer_course_students,
 )
+from assignmenthub.views.course_views import (
+    course_list,
+    course_create,
+    course_edit,
+    course_delete,
+)
 
 urlpatterns = [
     path('', CustomLoginView.as_view(), name='login'),
@@ -33,4 +39,9 @@ urlpatterns = [
         lecturer_course_students,
         name='lecturer_course_students'
     ),
+
+    path('courses/', course_list, name='course_list'),
+    path('courses/create/', course_create, name='course_create'),
+    path('courses/<int:course_id>/edit/', course_edit, name='course_edit'),
+    path('courses/<int:course_id>/delete/', course_delete, name='course_delete'),
 ]

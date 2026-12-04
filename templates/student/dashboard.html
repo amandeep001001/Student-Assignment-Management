@@ -13,9 +13,9 @@
     <nav class="navbar navbar-dark bg-primary px-4">
         <span class="navbar-brand fw-bold">AssignmentHub | Student</span>
         <form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-light btn-sm">Logout</button>
-</form>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-light btn-sm">Logout</button>
+        </form>
     </nav>
 
     <main class="container py-5">
@@ -25,6 +25,16 @@
         <div class="card shadow-sm border-0 p-4 mt-4">
             <h5>Student Workspace</h5>
             <p>View assignments, submit your work and check your grades.</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'course_list' %}" class="btn btn-primary">
+                    Browse Courses
+                </a>
+
+                <a href="{% url 'my_courses' %}" class="btn btn-outline-primary">
+                    My Courses
+                </a>
+            </div>
         </div>
     </main>
 </body>

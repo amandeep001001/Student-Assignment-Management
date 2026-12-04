@@ -13,9 +13,9 @@
     <nav class="navbar navbar-dark bg-primary px-4">
         <span class="navbar-brand fw-bold">AssignmentHub | Admin</span>
         <form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-light btn-sm">Logout</button>
-</form>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-light btn-sm">Logout</button>
+        </form>
     </nav>
 
     <main class="container py-5">
@@ -25,7 +25,16 @@
         <div class="card shadow-sm border-0 p-4 mt-4">
             <h5>Admin Panel</h5>
             <p>Manage users, lecturers, students and system access.</p>
-            <a href="/django-admin/" class="btn btn-primary">Manage System</a>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/django-admin/" class="btn btn-primary">
+                    Manage System
+                </a>
+
+                <a href="{% url 'course_list' %}" class="btn btn-outline-primary">
+                    Manage Courses
+                </a>
+            </div>
         </div>
     </main>
 </body>
