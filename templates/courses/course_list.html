@@ -85,6 +85,13 @@
                                 <a href="{% url 'course_edit' course.id %}"
                                    class="btn btn-sm btn-outline-primary">Edit</a>
 
+                               {% if request.user.role == 'LECTURER' %}
+                                    <a href="{% url 'lecturer_course_students' course.id %}"
+                                    class="btn btn-sm btn-outline-primary">
+                                        View Students
+                                    </a>
+                                {% endif %}
+
                                 <form method="POST" action="{% url 'course_delete' course.id %}"
                                       onsubmit="return confirm('Delete this course?');">
                                     {% csrf_token %}

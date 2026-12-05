@@ -1,6 +1,7 @@
 
 from django.urls import path
 from assignmenthub.views.registration_views import register
+from assignmenthub.views.enrolment_views import lecturer_course_students
 from assignmenthub.views.auth_views import (
     CustomLoginView,
     CustomLogoutView,
@@ -38,6 +39,12 @@ urlpatterns = [
         'lecturer/course/<int:course_id>/students/',
         lecturer_course_students,
         name='lecturer_course_students'
+    ),
+
+    path(
+    'lecturer/course/<int:course_id>/students/',
+    lecturer_course_students,
+    name='lecturer_course_students'
     ),
 
     path('courses/', course_list, name='course_list'),
