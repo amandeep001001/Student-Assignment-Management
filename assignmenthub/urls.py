@@ -2,6 +2,8 @@
 from django.urls import path
 from assignmenthub.views.registration_views import register
 from assignmenthub.views.enrolment_views import lecturer_course_students
+from assignmenthub.views.submission_views import grade_submission
+
 from assignmenthub.views.auth_views import (
     CustomLoginView,
     CustomLogoutView,
@@ -33,8 +35,12 @@ from assignmenthub.views.assignment_views import (
 from assignmenthub.views.submission_views import (
     submit_assignment,
     my_submissions,
-    lecturer_submissions
+    lecturer_submissions,
+    grade_submission
 )
+
+
+
 
 urlpatterns = [
     path('', CustomLoginView.as_view(), name='login'),
@@ -85,4 +91,11 @@ urlpatterns = [
         lecturer_submissions,
         name='lecturer_submissions'
     ),
+
+
+    path(
+    'lecturer/submissions/<int:submission_id>/grade/',
+    grade_submission,
+    name='grade_submission'
+),
 ]

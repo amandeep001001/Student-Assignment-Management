@@ -1,9 +1,13 @@
+
 {% extends 'base.html' %}
+
+{% block title %}My Submissions | AssignmentHub{% endblock %}
 
 {% block content %}
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <h3>My Submissions</h3>
+
         <a href="{% url 'assignment_list' %}" class="btn btn-primary">
             Browse Assignments
         </a>
@@ -12,11 +16,27 @@
     <div class="card shadow-sm">
         <div class="card-body">
             {% for submission in submissions %}
-                <div class="border-bottom py-3">
+                <div class="border-bottom py-4">
                     <h5>{{ submission.assignment.title }}</h5>
-                    <p class="mb-1">{{ submission.assignment.course.course_name }}</p>
+
                     <p class="mb-1">
-                        Submitted: {{ submission.submitted_at|date:"d M Y, H:i" }}
+                        <strong>Course:</strong>
+                        {{ submission.assignment.course.course_name }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Due Date:</strong>
+                        {{ submission.assignment.due_date|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Submitted:</strong>
+                        {{ submission.submitted_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Maximum Marks:</strong>
+                        {{ submission.assignment.max_marks }}
                     </p>
 
                     {% if submission.is_late %}
@@ -25,19 +45,69 @@
                         <span class="badge bg-success">Submitted on Time</span>
                     {% endif %}
 
-                    <p class="mt-2">
-                        <a href="{{ submission.submission_file.url }}" target="_blank">
+                    <p class="mt-3 mb-2">
+                        <strong>Submitted File:</strong>
+                        <a href="{{ submission.submission_file.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
                             View Submitted File
                         </a>
                     </p>
 
-                    <a href="{% url 'submit_assignment' submission.assignment.id %}"
-                       class="btn btn-sm btn-outline-primary">
-                        Update Submission
-                    </a>
+                    {% if submission.comments %}
+                        <p class="mb-3">
+                            <strong>Your Comments:</strong>
+                            {{ submission.comments }}
+                        </p>
+                    {% endif %}
+
+                    <div class="mt-3">
+                        {% if submission.is_graded %}
+                            <div class="alert alert-success">
+                                <h6>Assignment Graded</h6>
+
+                                <h4 class="mb-2">
+                                    {{ submission.marks_awarded }}/{{ submission.assignment.max_marks }}
+                                </h4>
+
+                                <p class="mb-1">
+                                    <strong>Lecturer Feedback:</strong>
+                                </p>
+
+                                <p class="mb-1">
+                                    {{ submission.feedback|default:"No feedback provided." }}
+                                </p>
+
+                                {% if submission.graded_at %}
+                                    <small class="text-muted">
+                                        Graded on:
+                                        {{ submission.graded_at|date:"d M Y, H:i" }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                Your assignment is awaiting grading.
+                            </div>
+                        {% endif %}
+                    </div>
+
+                 {% if not submission.is_graded %}
+    <a href="{% url 'submit_assignment' submission.assignment.id %}"
+       class="btn btn-sm btn-outline-primary">
+        Update Submission
+    </a>
+{% else %}
+    <button class="btn btn-sm btn-secondary" disabled>
+        Submission Locked
+    </button>
+{% endif %}
                 </div>
+
             {% empty %}
-                <p class="text-muted mb-0">You have not submitted any assignments yet.</p>
+                <p class="text-muted mb-0">
+                    You have not submitted any assignments yet.
+                </p>
             {% endfor %}
         </div>
     </div>

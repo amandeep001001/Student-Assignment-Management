@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Grade Submission | AssignmentHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h3 class="mb-4">Grade Student Submission</h3>
+
+            <div class="mb-4">
+                <p><strong>Student:</strong> {{ submission.student.username }}</p>
+                <p><strong>Assignment:</strong> {{ submission.assignment.title }}</p>
+                <p><strong>Course:</strong> {{ submission.assignment.course.course_name }}</p>
+                <p><strong>Maximum Marks:</strong> {{ submission.assignment.max_marks }}</p>
+                <p>
+                    <strong>Submitted:</strong>
+                    {{ submission.submitted_at|date:"d M Y, H:i" }}
+                </p>
+                <p>
+                    <strong>File:</strong>
+                    <a href="{{ submission.submission_file.url }}" target="_blank" rel="noopener noreferrer">
+                        Download Submission
+                    </a>
+                </p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Marks Awarded</label>
+                    {{ form.marks_awarded }}
+                    {% for error in form.marks_awarded.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Lecturer Feedback</label>
+                    {{ form.feedback }}
+                    {% for error in form.feedback.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Grade
+                </button>
+
+                <a href="{% url 'lecturer_submissions' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
