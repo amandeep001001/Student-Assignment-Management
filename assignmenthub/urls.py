@@ -23,6 +23,19 @@ from assignmenthub.views.course_views import (
     course_delete,
 )
 
+from assignmenthub.views.assignment_views import (
+    assignment_list,
+    assignment_create,
+    assignment_edit,
+    assignment_delete
+)
+
+from assignmenthub.views.submission_views import (
+    submit_assignment,
+    my_submissions,
+    lecturer_submissions
+)
+
 urlpatterns = [
     path('', CustomLoginView.as_view(), name='login'),
     path('login/', CustomLoginView.as_view(), name='login'),
@@ -51,4 +64,25 @@ urlpatterns = [
     path('courses/create/', course_create, name='course_create'),
     path('courses/<int:course_id>/edit/', course_edit, name='course_edit'),
     path('courses/<int:course_id>/delete/', course_delete, name='course_delete'),
+
+    path('assignments/', assignment_list, name='assignment_list'),
+    path('assignments/create/', assignment_create, name='assignment_create'),
+    path('assignments/<int:assignment_id>/edit/', assignment_edit, name='assignment_edit'),
+    path('assignments/<int:assignment_id>/delete/', assignment_delete, name='assignment_delete'),
+
+    path(
+        'assignments/<int:assignment_id>/submit/',
+        submit_assignment,
+        name='submit_assignment'
+    ),
+    path(
+        'student/my-submissions/',
+        my_submissions,
+        name='my_submissions'
+    ),
+    path(
+        'lecturer/submissions/',
+        lecturer_submissions,
+        name='lecturer_submissions'
+    ),
 ]

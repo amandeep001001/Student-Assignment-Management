@@ -2,6 +2,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from assignmenthub.models import User
+from assignmenthub.models import Assignment
 from assignmenthub.models import Course
 
 
@@ -37,3 +38,17 @@ class CourseAdmin(admin.ModelAdmin):
 
     search_fields = ('course_code', 'course_name')
     list_filter = ('is_active',)
+
+
+@admin.register(Assignment)
+class AssignmentAdmin(admin.ModelAdmin):
+    list_display = (
+        'title',
+        'course',
+        'due_date',
+        'max_marks',
+        'is_active'
+    )
+
+    search_fields = ('title', 'course__course_name')
+    list_filter = ('is_active', 'due_date')
